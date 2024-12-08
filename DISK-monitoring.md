@@ -1,4 +1,4 @@
-# Disk Monitoring Package Documentation
+# Disk Monitoring
 
 ## Overview
 
