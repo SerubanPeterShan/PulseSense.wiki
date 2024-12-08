@@ -11,6 +11,7 @@ PulseSense provides comprehensive CPU monitoring through three specialized modul
 ## CPU Usage Module
 
 The `cpuusagesense` package provides real-time CPU usage monitoring:
+
 ```go
 import "github.com/SerubanPeterShan/PulseSense/Baremetal/cpusense/cpuusagesense"
 
@@ -24,6 +25,7 @@ go cpuusagesense.MonitorCPU()
 ## Core Usage Module
 
 The `coresense` package offers core-level monitoring capabilities:
+
 ```go
 import "github.com/SerubanPeterShan/PulseSense/Baremetal/cpusense/coresense"
 
@@ -37,6 +39,7 @@ usage, err := coresense.GetCPUUsageByOtherServices()
 ## Cache Monitoring
 
 The `cachesense` package provides detailed CPU cache information:
+
 ```go
 import "github.com/SerubanPeterShan/PulseSense/Baremetal/cpusense/cachesense"
 
@@ -59,4 +62,3 @@ cacheInfo, err := cachesense.GetCacheInfo()
 - Check for errors when calling functions that return error values
 - Use goroutines for continuous monitoring
 - Consider platform-specific limitations when accessing cache information
-

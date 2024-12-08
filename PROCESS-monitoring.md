@@ -13,7 +13,7 @@ Represents basic information about a system process.
 
 Contains performance statistics for a specific process.
 
-### Fields
+### Fields - ProcessStats
 
 - `MemoryUsage` (uint64): Memory consumption in bytes
 - `CPUUsage` (float64): CPU utilization as a percentage (0-100)
