@@ -7,7 +7,6 @@ PulseSense is a comprehensive Go package for system monitoring, providing detail
 | Section | Link |
 |---------|------|
 | Installation | [Installation](#installation) |
-| Components | [Components](#components) |
 | CPU Monitoring | [CPU Monitoring](CPU-Monitoring) |
 | Disk Monitoring | [Disk Monitoring](#disk-monitoring) |
 | Memory Monitoring | [Memory Monitoring](#memory-monitoring) |
@@ -20,7 +19,10 @@ PulseSense is a comprehensive Go package for system monitoring, providing detail
 | License | [License](#license) |
 | Notes | [Notes](#notes) |
 
-Jump to:
-- [API Documentation](API-Documentation)
-- [Examples](Examples)
-- [Platform Support Details](Platform-Support)
+## Instalation
+
+```bash
+
+go get github.com/SerubanPeterShan/PulseSense
+
+```
