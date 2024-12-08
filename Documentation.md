@@ -1,6 +1,6 @@
 # PulseSense
 
-PulseSense is a comprehensive Go package for system monitoring, providing detailed insights into CPU, disk, memory, and cache usage across different platforms.
+PulseSense is a comprehensive Go package for system monitoring, providing detailed insights into CPU, disk, memory, cache, and process usage across different platforms.
 
 ## Table of Contents
 
@@ -9,6 +9,7 @@ PulseSense is a comprehensive Go package for system monitoring, providing detail
   - [CPU Monitoring](#cpu-monitoring)
   - [Disk Monitoring](#disk-monitoring)
   - [Memory Monitoring](#memory-monitoring)
+  - [Process Monitoring](#process-monitoring)
 - [Usage Examples](#usage-examples)
 - [Platform Support](#platform-support)
 - [Error Handling](#error-handling)
@@ -104,6 +105,47 @@ memorysense.PrintMemoryStats()
 go memorysense.MonitorMemory(1 * time.Second)
 ```
 
+### Process Monitoring
+
+```go
+import "github.com/SerubanPeterShan/PulseSense/Baremetal/processsense"
+
+// Get list of running processes
+monitor := // Get platform-specific implementation
+processes, err := monitor.GetProcessList()
+if err == nil {
+    for _, proc := range processes {
+        fmt.Printf("PID: %d, Name: %s\n", proc.PID, proc.Name)
+    }
+}
+
+// Get statistics for a specific process
+stats, err := monitor.GetProcessStats(1234) // Replace with actual PID
+if err == nil {
+    fmt.Printf("Memory Usage: %d bytes\n", stats.MemoryUsage)
+    fmt.Printf("CPU Usage: %.2f%%\n", stats.CPUUsage)
+}
+```
+
+The ProcessSense module provides:
+- Process listing with PID and name information
+- Per-process memory usage tracking
+- Per-process CPU usage monitoring
+- Platform-independent interface for process monitoring
+
+Types:
+```go
+type ProcessInfo struct {
+    PID  int32
+    Name string
+}
+
+type ProcessStats struct {
+    MemoryUsage uint64  // in bytes
+    CPUUsage    float64 // percentage
+}
+```
+
 ## Usage Examples
 
 ### Complete Monitoring Example
@@ -123,7 +165,7 @@ func main() {
     // Start monitoring routines
     go cpuusagesense.MonitorCPU()
     go disksense.MonitorDiskInfo(5 * time.Second)
-    go memorysense.MonitorMemory(2 * time.Second)
+    go memorysense.MonitorMemory()
 
     // Keep the program running
     select {}
@@ -166,3 +208,6 @@ if err != nil {
 - CPU and memory usage are reported as percentages
 - Monitoring functions run indefinitely when started as goroutines
 - Some features may require elevated privileges on certain systems
+- Process monitoring may require elevated privileges on some systems
+- Process statistics are captured at the moment of query and represent a snapshot
+- Some process information may be limited based on user permissions
