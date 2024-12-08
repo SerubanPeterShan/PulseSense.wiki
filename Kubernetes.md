@@ -47,6 +47,38 @@ spec:
             periodSeconds: 3
 ```
 
-In this example, the liveness and readiness probes are configured to check the `/healthz` and `/ready` endpoints of the application running on port 8080.
+### Using Health Checks in Go
 
-By using health checks, you can ensure that your applications are running smoothly and are ready to serve traffic, improving the reliability and availability of your services in the Kubernetes cluster.
+To use health checks in a Go application, you can create HTTP handlers for the liveness and readiness endpoints. Here is an example:
+
+```go
+package main
+
+import (
+    "net/http"
+    "log"
+)
+
+func main() {
+    http.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
+        // Perform health check logic here
+        w.WriteHeader(http.StatusOK)
+        w.Write([]byte("ok"))
+    })
+
+    http.HandleFunc("/ready", func(w http.ResponseWriter, r *http.Request) {
+        // Perform readiness check logic here
+        w.WriteHeader(http.StatusOK)
+        w.Write([]byte("ready"))
+    })
+
+    log.Println("Starting server on :8080")
+    if err := http.ListenAndServe(":8080", nil); err != nil {
+        log.Fatalf("Server failed to start: %v", err)
+    }
+}
+```
+
+In this example, the `/healthz` endpoint is used for the liveness probe, and the `/ready` endpoint is used for the readiness probe. The server listens on port 8080 and responds with "ok" and "ready" for the respective endpoints.
+
+By implementing these endpoints in your Go application, you can integrate with Kubernetes health checks to ensure your application is running and ready to serve traffic.
