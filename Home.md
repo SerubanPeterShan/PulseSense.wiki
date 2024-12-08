@@ -4,19 +4,21 @@ PulseSense is a comprehensive Go package for system monitoring, providing detail
 
 ## Table of Contents
 
-- [Installation](#installation)
-- [Components](#components)
-    - [CPU Monitoring](CPU-Monitoring)
-    - [Disk Monitoring](#disk-monitoring)
-    - [Memory Monitoring](#memory-monitoring)
-    - [Process Monitoring](#process-monitoring)
-    - [Cache Monitoring](#cache-monitoring)
-- [Usage Examples](#usage-examples)
-- [Platform Support](#platform-support)
-- [Error Handling](#error-handling)
-- [Contributing](#contributing)
-- [License](#license)
-- [Notes](#notes)
+| Section | Link |
+|---------|------|
+| Installation | [Installation](#installation) |
+| Components | [Components](#components) |
+| CPU Monitoring | [CPU Monitoring](CPU-Monitoring) |
+| Disk Monitoring | [Disk Monitoring](#disk-monitoring) |
+| Memory Monitoring | [Memory Monitoring](#memory-monitoring) |
+| Process Monitoring | [Process Monitoring](#process-monitoring) |
+| Cache Monitoring | [Cache Monitoring](#cache-monitoring) |
+| Usage Examples | [Usage Examples](#usage-examples) |
+| Platform Support | [Platform Support](#platform-support) |
+| Error Handling | [Error Handling](#error-handling) |
+| Contributing | [Contributing](#contributing) |
+| License | [License](#license) |
+| Notes | [Notes](#notes) |
 
 Jump to:
 - [API Documentation](API-Documentation)
