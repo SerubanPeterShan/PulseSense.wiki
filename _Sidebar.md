@@ -7,7 +7,6 @@
 
 ## System Monitoring
 
-- [Process Monitoring](Process-Monitoring)
 - [Memory Monitoring](Memory-Monitoring)
 - [CPU Monitoring](CPU-Monitoring)
 - [Disk Monitoring](Disk-Monitoring)

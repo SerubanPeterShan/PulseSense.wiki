@@ -1,4 +1,4 @@
-# CPU Monitoring
+# CPU Monitoring Documentation
 
 ## Overview
 

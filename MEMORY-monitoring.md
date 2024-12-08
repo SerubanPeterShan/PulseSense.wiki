@@ -1,4 +1,4 @@
-# Memory Monitoring
+# Memory Monitoring Documentation
 
 PulseSense provides comprehensive memory monitoring capabilities through the `memorysense` package. This module offers detailed insights into system memory usage across different platforms.
 
